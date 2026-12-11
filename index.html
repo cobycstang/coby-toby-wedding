@@ -354,7 +354,7 @@
     .moment:nth-of-type(3n)   .doodle { translate: 0 6px; rotate: -2deg; }
     .moments > .moment:first-of-type { margin-top: 14px !important; }
     .moment.balance .doodle { position: absolute; left: calc(100% + 34px); top: -8px; translate: 0 0; }   /* across the line */
-    @media (max-width: 480px) { .moment.balance .doodle { left: calc(100% + 22px); margin: 0; } }   /* first moment of a day: don't overlap the date */
+    @media (max-width: 480px) { .moment.balance .doodle { left: calc(100% + 18px); top: 26px; width: 96px; height: 96px; margin: 0; } }   /* PHONE: the flags. top = how low, width/height = how big */
 
     /* On phones the doodle sits under the words, so the words have room */
     @media (max-width: 480px) {
@@ -363,7 +363,8 @@
       .moment:nth-of-type(odd)  { flex-direction: column-reverse; align-items: flex-end; }
       .moment:nth-of-type(even) { flex-direction: column-reverse; align-items: flex-start; }
       .moment .text { padding: 0 20px; }
-      .moment .doodle { width: 64px; height: 64px; margin: 0 28px; }
+      .moment .doodle { width: 84px; height: 84px; margin: 0 20px; }   /* PHONE: size of the What's on doodles. TRY THIS: 90px for bigger */
+      .moment:has(.drink) .doodle { translate: 0 -14px; }   /* PHONE: the drink sits higher. TRY THIS: -24px to lift it more */
       .moment .time { font-size: 12px; }
       .moment .what { font-size: 15px; }
     }
@@ -1086,7 +1087,7 @@
     const once = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       if (document.documentElement.classList.contains("tabs") && !touchy.matches) return;   // laptop: hover instead
-      setTimeout(() => play(e.target), 300); once.unobserve(e.target);
+      setTimeout(() => play(e.target), 900); once.unobserve(e.target);   // TRY THIS: 900 = wait almost a second before it moves
     }), { threshold: 0.7 });
     players.forEach(el => once.observe(el));
   }
