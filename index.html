@@ -379,7 +379,7 @@
       font-family: "Nothing You Could Do", var(--script-font); font-size: 21px; line-height: 1.4;   /* TRY THIS: swap "Nothing You Could Do" for "La Belle Aurore" */
       text-transform: none; letter-spacing: 0; color: var(--pop);
     }
-    @media (max-width: 480px) { .details summary { font-size: 18px; } }
+    @media (max-width: 480px) { .details summary { font-size: min(21px, 6.1vw); -webkit-text-stroke: 0.45px currentColor; } }   /* PHONE: the questions. TRY THIS: 22px for bigger, 0.6px for bolder */
     .details summary::-webkit-details-marker { display: none; }
     .details summary { white-space: nowrap; }   /* keep each question on one line */
     .details summary::after {            /* the + that turns into a – */
@@ -681,6 +681,23 @@
     .ds-mark { position: relative; display: inline-block; }
     .ds-line { position: absolute; left: -4%; width: 108%; bottom: -10px; height: 9px; color: var(--accent); }
 
+    /* PHONE: words on one side of the line, the doodle beside them on the other side.
+       TRY THIS: change 88px to 96px for bigger doodles on phones,
+       or 2px to 12px to move the doodles further from the line */
+    @media (max-width: 480px) {
+      .moments { padding: 10px 0 12px; }
+      .moment, .moment:nth-of-type(odd), .moment:nth-of-type(even) {
+        display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+        width: 100%; margin: 0 0 26px !important; }
+      .moment:last-of-type { margin-bottom: 0 !important; }
+      .moment:nth-of-type(odd)  .text { grid-column: 1; grid-row: 1; text-align: right; }
+      .moment:nth-of-type(odd)  .doodle { grid-column: 2; grid-row: 1; justify-self: start; margin-left: 2px; }
+      .moment:nth-of-type(even) .text { grid-column: 2; grid-row: 1; text-align: left; }
+      .moment:nth-of-type(even) .doodle { grid-column: 1; grid-row: 1; justify-self: end; margin-right: 2px; }
+      .moment .doodle, .moment.balance .doodle, .moment:has(.drink) .doodle {
+        position: static; width: 88px; height: 88px; translate: none; }
+      .moment:nth-of-type(odd) .note { margin-left: auto; }
+    }
   </style>
 </head>
 
